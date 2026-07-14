@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferracini QOps — Quality &amp; Ops · Tecnologia</title>
+<meta name="description" content="A Ferracini QOps é uma empresa de tecnologia dedicada a qualidade e operações: engenharia de software, automação, dados e confiabilidade de sistemas. Ribeirão Preto, SP.">
+<link rel="canonical" href="https://ferraciniqops.com.br/">
+<meta property="og:title" content="Ferracini QOps — Quality &amp; Ops">
+<meta property="og:description" content="Empresa de tecnologia dedicada a qualidade e operações de software.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ferraciniqops.com.br/">
+<meta property="og:locale" content="pt_BR">
+<meta name="theme-color" content="#0C0F14">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --graphite-900:#0C0F14;
+    --graphite-800:#12171F;
+    --graphite-700:#1A212C;
+    --line:#26303D;
+    --steel:#8496AB;
+    --ink:#E8EEF5;
+    --cyan:#35C9F0;
+    --amber:#FFB020;
+    --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+    --body:"IBM Plex Sans",system-ui,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,monospace;
+    --pad:clamp(20px,5vw,64px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--graphite-900);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:17px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  ::selection{background:var(--cyan);color:var(--graphite-900)}
+  :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:2px}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
+  .eyebrow{
+    font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--cyan);display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--cyan);opacity:.7}
+  h2{
+    font-family:var(--display);font-weight:800;letter-spacing:-.015em;line-height:1.1;
+    font-size:clamp(28px,4vw,44px);margin:18px 0 14px;
+  }
+  .lede{color:var(--steel);max-width:58ch}
+
+  /* ---------- topo ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(12,15,20,.82);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .bar{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .brand svg{width:36px;height:36px;flex:none}
+  .brand .wm b{font-family:var(--display);font-weight:800;font-size:16px;letter-spacing:.06em;line-height:1}
+  .brand .wm i{font-family:var(--mono);font-style:normal;font-size:11px;letter-spacing:.26em;color:var(--steel);display:block;margin-top:3px}
+  nav{display:flex;align-items:center;gap:30px}
+  nav a{font-family:var(--mono);font-size:13px;letter-spacing:.04em;color:var(--steel);text-decoration:none;transition:color .18s}
+  nav a:hover{color:var(--ink)}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;
+    font-family:var(--mono);font-size:13px;letter-spacing:.04em;
+    padding:11px 19px;border-radius:2px;text-decoration:none;transition:.18s;
+  }
+  .btn-primary{background:var(--cyan);color:#06222C;font-weight:600;border:1px solid var(--cyan)}
+  .btn-primary:hover{background:#5AD8F7;border-color:#5AD8F7}
+  .btn-ghost{border:1px solid var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--steel)}
+  .nav-mob{display:none}
+  @media(max-width:900px){
+    nav{display:none}
+    .nav-mob{display:inline-flex}
+  }
+  @media(max-width:520px){
+    .eyebrow{flex-wrap:wrap;font-size:11px;letter-spacing:.12em}
+    .brand .wm b{font-size:15px}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;
+    padding:clamp(56px,8vw,104px) 0 clamp(40px,6vw,72px);
+  }
+  .hero h1{
+    font-family:var(--display);font-weight:800;
+    font-size:clamp(36px,5.2vw,60px);line-height:1.04;letter-spacing:-.025em;
+    margin:20px 0 22px;
+  }
+  .hero h1 em{font-style:normal;color:var(--cyan)}
+  .hero p{color:var(--steel);max-width:50ch;font-size:18px}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+
+  /* carta de controle */
+  .chart{
+    background:var(--graphite-800);border:1px solid var(--line);border-radius:4px;
+    padding:20px 22px 16px;
+  }
+  .chart-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+  .chart-head strong{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+  .chart-head span{font-family:var(--mono);font-size:11px;color:var(--steel)}
+  .chart svg{width:100%;height:auto;display:block}
+  .chart-foot{
+    display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);
+    font-family:var(--mono);font-size:11px;color:var(--steel);
+  }
+  .chart-foot i{font-style:normal;display:inline-flex;align-items:center;gap:6px}
+  .dot{width:7px;height:7px;border-radius:50%;display:inline-block}
+  @media(max-width:900px){.hero{grid-template-columns:1fr;gap:36px;text-align:left}}
+
+  /* ---------- faixa de competências ---------- */
+  .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--graphite-800)}
+  .strip ul{
+    list-style:none;display:flex;flex-wrap:wrap;gap:10px 34px;padding:18px 0;
+    font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--steel);text-transform:uppercase;
+  }
+  .strip li{display:flex;align-items:center;gap:9px}
+  .strip li::before{content:"";width:5px;height:5px;background:var(--cyan);border-radius:50%}
+
+  /* ---------- seções ---------- */
+  section{padding:clamp(64px,9vw,110px) 0}
+  .sec-head{margin-bottom:48px}
+
+  .services{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px}
+  .card{background:var(--graphite-900);padding:30px 28px;transition:background .2s}
+  .card:hover{background:var(--graphite-800)}
+  .code{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--amber);display:block;margin-bottom:12px}
+  .card h3{font-family:var(--display);font-weight:700;font-size:19px;letter-spacing:-.01em;margin-bottom:8px}
+  .card p{color:var(--steel);font-size:15px;line-height:1.6}
+
+  /* método: sequência real */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
+  .step{border-top:2px solid var(--cyan);padding-top:20px;position:relative}
+  .step .tag{font-family:var(--mono);font-size:11px;color:var(--cyan);letter-spacing:.14em;text-transform:uppercase}
+  .step h3{font-family:var(--display);font-weight:700;font-size:20px;margin:10px 0 8px}
+  .step p{color:var(--steel);font-size:15px}
+
+  /* sobre */
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  .about p + p{margin-top:16px}
+  .about .lede{color:var(--steel);font-size:17px;max-width:none}
+  .facts{border:1px solid var(--line);border-radius:4px;background:var(--graphite-800)}
+  .fact{display:flex;justify-content:space-between;gap:16px;padding:16px 22px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:13px}
+  .fact:last-child{border-bottom:0}
+  .fact dt{color:var(--steel);letter-spacing:.06em}
+  .fact dd{color:var(--ink);text-align:right}
+  @media(max-width:820px){.about{grid-template-columns:1fr;gap:36px}}
+
+  /* contato */
+  #contato{border-top:1px solid var(--line);background:var(--graphite-800)}
+  .contact{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .channels{display:grid;gap:12px}
+  .channel{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:18px 22px;background:var(--graphite-900);border:1px solid var(--line);border-radius:3px;
+    text-decoration:none;transition:border-color .18s,transform .18s;
+  }
+  .channel:hover{border-color:var(--cyan);transform:translateX(3px)}
+  .channel small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--steel);text-transform:uppercase;margin-bottom:4px}
+  .channel strong{font-weight:500;font-size:16px}
+  .channel span{color:var(--cyan);font-family:var(--mono);font-size:16px}
+  @media(max-width:820px){.contact{grid-template-columns:1fr;gap:36px}}
+
+  footer{border-top:1px solid var(--line);padding:30px 0}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;color:var(--steel)}
+  .foot a{color:var(--steel);text-decoration:none}
+  .foot a:hover{color:var(--ink)}
+
+  /* animações */
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#topo" aria-label="Ferracini QOps — início">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="20" fill="none" stroke="#35C9F0" stroke-width="5" stroke-linecap="round" stroke-dasharray="12 13 101"/>
+        <polyline points="21,37 27,31 33,35 43,25" fill="none" stroke="#E8EEF5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="38" y1="45" x2="49" y2="56" stroke="#FFB020" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <span class="wm"><b>FERRACINI</b><i>QOPS</i></span>
+    </a>
+    <nav>
+      <a href="#atuacao">Atuação</a>
+      <a href="#principios">Princípios</a>
+      <a href="#empresa">A empresa</a>
+      <a class="btn btn-primary" href="#contato">Contato</a>
+    </nav>
+    <a class="btn btn-primary nav-mob" href="#contato">Contato</a>
+  </div>
+</header>
+
+<main id="topo">
+
+  <div class="wrap hero">
+    <div>
+      <p class="eyebrow">Quality &amp; Ops · Tecnologia</p>
+      <h1>Tecnologia que roda <em>sob controle</em>.</h1>
+      <p>A Ferracini QOps é uma empresa de tecnologia com foco em qualidade e operações. Trabalhamos onde o software encontra a realidade: engenharia, automação, dados e a rotina que mantém tudo isso de pé.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#empresa">Conheça a empresa</a>
+        <a class="btn btn-ghost" href="#atuacao">Áreas de atuação</a>
+      </div>
+    </div>
+
+    <figure class="chart" aria-label="Ilustração de uma carta de controle com um indicador estável dentro dos limites">
+      <div class="chart-head">
+        <strong>Carta de controle · tempo de resposta</strong>
+        <span>p95 estável</span>
+      </div>
+      <svg viewBox="0 0 520 260" role="img" aria-hidden="true">
+        <defs>
+          <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#35C9F0" stop-opacity=".16"/>
+            <stop offset="100%" stop-color="#35C9F0" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <g stroke="#26303D" stroke-width="1">
+          <line x1="40" y1="30" x2="40" y2="230"/>
+          <line x1="40" y1="230" x2="500" y2="230"/>
+        </g>
+        <line x1="40" y1="58" x2="500" y2="58" stroke="#FFB020" stroke-width="1.5" stroke-dasharray="6 5" opacity=".85"/>
+        <line x1="40" y1="202" x2="500" y2="202" stroke="#FFB020" stroke-width="1.5" stroke-dasharray="6 5" opacity=".85"/>
+        <line x1="40" y1="130" x2="500" y2="130" stroke="#8496AB" stroke-width="1" opacity=".5"/>
+        <text x="46" y="50" fill="#FFB020" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1">LSC</text>
+        <text x="46" y="216" fill="#FFB020" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1">LIC</text>
+        <text x="46" y="124" fill="#8496AB" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1">LM</text>
+        <path id="area" fill="url(#fade)" d=""></path>
+        <path id="serie" fill="none" stroke="#35C9F0" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" d=""></path>
+        <g id="pontos"></g>
+      </svg>
+      <figcaption class="chart-foot">
+        <i><span class="dot" style="background:#35C9F0"></span> Medição</i>
+        <i><span class="dot" style="background:#FFB020"></span> Limites de controle</i>
+        <i>Exemplo ilustrativo</i>
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="strip">
+    <div class="wrap">
+      <ul>
+        <li>Engenharia de software</li>
+        <li>Automação</li>
+        <li>Qualidade &amp; testes</li>
+        <li>Dados</li>
+        <li>Cloud &amp; DevOps</li>
+        <li>Observabilidade</li>
+      </ul>
+    </div>
+  </div>
+
+  <section id="atuacao">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Atuação</p>
+        <h2>Onde a Ferracini QOps trabalha</h2>
+        <p class="lede">Duas letras, duas metades do mesmo problema: <strong style="color:var(--ink);font-weight:600">Q</strong>uality, o software fazer o que deveria; <strong style="color:var(--ink);font-weight:600">Ops</strong>, ele continuar fazendo em produção.</p>
+      </div>
+      <div class="services">
+        <article class="card">
+          <span class="code">DEV</span>
+          <h3>Engenharia de software</h3>
+          <p>Construção de sistemas web, APIs e integrações — com código versionado, revisado e documentado desde o primeiro commit.</p>
+        </article>
+        <article class="card">
+          <span class="code">QA</span>
+          <h3>Qualidade e testes</h3>
+          <p>Estratégia de testes, automação e critérios de aceite. Qualidade tratada como parte da engenharia, não como etapa final.</p>
+        </article>
+        <article class="card">
+          <span class="code">OPS</span>
+          <h3>Operações e confiabilidade</h3>
+          <p>Cloud, CI/CD, infraestrutura como código e a rotina de operação que mantém o sistema disponível fora do horário comercial.</p>
+        </article>
+        <article class="card">
+          <span class="code">AUT</span>
+          <h3>Automação de processos</h3>
+          <p>Tarefas manuais e repetitivas viram rotina automatizada, auditável e com registro do que rodou, quando e com qual resultado.</p>
+        </article>
+        <article class="card">
+          <span class="code">DAT</span>
+          <h3>Dados e indicadores</h3>
+          <p>Coleta, tratamento e visualização de dados. Painéis que mostram variação e tendência — não apenas o número do mês.</p>
+        </article>
+        <article class="card">
+          <span class="code">OBS</span>
+          <h3>Observabilidade</h3>
+          <p>Logs, métricas e alertas com limites definidos, para que o desvio apareça antes do usuário perceber.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="principios">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Princípios</p>
+        <h2>Como pensamos tecnologia</h2>
+        <p class="lede">Não são etapas de um processo. São os critérios que decidem cada escolha técnica.</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <span class="tag">Medir</span>
+          <h3>O que não é medido não está sob controle</h3>
+          <p>Antes de otimizar, instrumentar. Toda decisão parte de um indicador com limite definido.</p>
+        </article>
+        <article class="step">
+          <span class="tag">Padronizar</span>
+          <h3>O jeito certo é o jeito único</h3>
+          <p>Padrão explícito e automatizado. O que depende da memória de uma pessoa não é padrão, é risco.</p>
+        </article>
+        <article class="step">
+          <span class="tag">Simplificar</span>
+          <h3>Complexidade é custo de operação</h3>
+          <p>Cada peça a mais é uma peça que quebra às três da manhã. Só entra o que se sustenta.</p>
+        </article>
+        <article class="step">
+          <span class="tag">Sustentar</span>
+          <h3>Entregar não é terminar</h3>
+          <p>Software vive em produção. O que construímos precisa ser operável, observável e reversível.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="empresa">
+    <div class="wrap about">
+      <div>
+        <p class="eyebrow">A empresa</p>
+        <h2>Qualidade e operação no mesmo lugar</h2>
+        <p class="lede">A Ferracini QOps nasceu da constatação de que qualidade e operação costumam ser tratadas como assuntos separados — e é exatamente na fronteira entre elas que os problemas aparecem. Reunimos as duas no mesmo nome e na mesma prática.</p>
+        <p class="lede">Somos uma empresa de tecnologia enxuta, baseada em Ribeirão Preto e trabalhando de forma remota. Preferimos poucos projetos, feitos com profundidade, a muitos entregues pela metade.</p>
+      </div>
+      <dl class="facts">
+        <div class="fact"><dt>Razão social</dt><dd>Ferracini Quality &amp; Ops</dd></div>
+        <div class="fact"><dt>Base</dt><dd>Ribeirão Preto · SP</dd></div>
+        <div class="fact"><dt>Atuação</dt><dd>Remota · Brasil</dd></div>
+        <div class="fact"><dt>Fundação</dt><dd>2026</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="contato">
+    <div class="wrap contact">
+      <div>
+        <p class="eyebrow">Contato</p>
+        <h2>Fale com a gente</h2>
+        <p class="lede">Para conversar sobre tecnologia, parcerias ou apenas dizer oi. Respondemos em até um dia útil.</p>
+      </div>
+      <div class="channels">
+        <a class="channel" href="mailto:contato@ferraciniqops.com.br">
+          <span><small>E-mail</small><strong>contato@ferraciniqops.com.br</strong></span>
+          <span>&rarr;</span>
+        </a>
+        <a class="channel" href="https://www.linkedin.com/" target="_blank" rel="noopener">
+          <span><small>LinkedIn</small><strong>Ferracini QOps</strong></span>
+          <span>&rarr;</span>
+        </a>
+        <a class="channel" href="https://github.com/" target="_blank" rel="noopener">
+          <span><small>GitHub</small><strong>ferraciniqops</strong></span>
+          <span>&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="ano">2026</span> Ferracini QOps · Quality &amp; Ops</span>
+    <span>CNPJ 00.000.000/0001-00</span>
+    <a href="https://ferraciniqops.com.br">ferraciniqops.com.br</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  document.getElementById('ano').textContent = new Date().getFullYear();
+
+  var valores = [132,108,152,118,166,96,140,112,158,124,102,148,116,160,128];
+  var x0 = 62, x1 = 486, n = valores.length;
+  var passo = (x1 - x0) / (n - 1);
+  var pts = valores.map(function(v,i){ return [x0 + i*passo, v]; });
+
+  var d = pts.map(function(p,i){ return (i?'L':'M') + p[0].toFixed(1) + ' ' + p[1]; }).join(' ');
+  var serie = document.getElementById('serie');
+  var area  = document.getElementById('area');
+  serie.setAttribute('d', d);
+  area.setAttribute('d', d + ' L' + x1 + ' 230 L' + x0 + ' 230 Z');
+
+  var reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var grupo = document.getElementById('pontos');
+
+  function ponto(p){
+    var c = document.createElementNS('http://www.w3.org/2000/svg','circle');
+    c.setAttribute('cx', p[0].toFixed(1));
+    c.setAttribute('cy', p[1]);
+    c.setAttribute('r', 3.5);
+    c.setAttribute('fill', '#0C0F14');
+    c.setAttribute('stroke', '#35C9F0');
+    c.setAttribute('stroke-width', '2');
+    if(!reduz){ c.style.opacity = 0; c.style.transition = 'opacity .25s ease'; }
+    grupo.appendChild(c);
+    if(!reduz) requestAnimationFrame(function(){ c.style.opacity = 1; });
+  }
+
+  if(reduz){
+    pts.forEach(ponto);
+  } else {
+    var len = serie.getTotalLength();
+    serie.style.strokeDasharray = len;
+    serie.style.strokeDashoffset = len;
+    area.style.opacity = 0;
+    area.style.transition = 'opacity 1.2s ease .4s';
+    requestAnimationFrame(function(){
+      serie.style.transition = 'stroke-dashoffset 2.2s cubic-bezier(.5,0,.2,1)';
+      serie.style.strokeDashoffset = 0;
+      area.style.opacity = 1;
+    });
+    pts.forEach(function(p,i){ setTimeout(function(){ ponto(p); }, 220 + i * (2000/n)); });
+  }
+
+  var alvos = document.querySelectorAll('.sec-head, .card, .step, .facts, .channels, .about p');
+  alvos.forEach(function(el){ el.classList.add('reveal'); });
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:.15, rootMargin:'0px 0px -40px'});
+    alvos.forEach(function(el){ io.observe(el); });
+  } else {
+    alvos.forEach(function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
